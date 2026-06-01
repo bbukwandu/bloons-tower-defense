@@ -1,0 +1,40 @@
+#include "Dart.h"
+#include "Monkey.h"
+// Name: Dart() - Default Constructor
+// Description: Creates a new Dart Monkey
+// Preconditions: None
+// Postconditions: Can create a Dart Monkey
+Dart::Dart(){
+}
+
+// Name: Dart(string type, int damage, int location)
+// Description: Creates a new Dart Monkey
+// Preconditions: None
+// Postconditions: Can create a Dart Monkey
+Dart::Dart(string type, int damage, int location):Monkey(type, damage, location){
+}
+
+// Name: ~Dart - Virtual Destructor
+// Description: Makes sure everything in child class is deallocated
+// Preconditions: None
+// Postconditions: Everything dynamically allocated is deallocated
+Dart::~Dart(){
+}
+
+// Name: Attack
+// Description: Iterates through all bloons. Hits first bloon in the same location as dart.
+//              Returns total bloon health or damage (whichever is less) for earnings (money)
+// Preconditions: Bloon must be in same location as Dart monkey
+// Postconditions: Damages one bloon and returns earnings (total pops)
+int Dart::Attack(vector<Bloon*> balloons){
+  int totalPops = 0;
+  for(unsigned int i = 0; i < balloons.size(); i++){
+    if(balloons.at(i)->GetLocation() == GetLocation()){
+      cout << "The dart monkey throws a dart!" << endl;
+      totalPops = balloons.at(i)->Pop(GetDamage());
+      
+      return totalPops;
+    }
+  }
+  return totalPops;
+}
